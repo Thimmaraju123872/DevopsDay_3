@@ -7,16 +7,33 @@ void greetUser() {
     printf("Hello, %s!\n", name);
 }
 
-void addNumbers() {
-    int a, b;
-    printf("Enter two numbers: ");
-    scanf("%d %d", &a, &b);
-    printf("Sum = %d\n", a + b);
+void showMenu() {
+    printf("\nMenu:\n");
+    printf("1. Greet User\n");
+    printf("2. Exit\n");
 }
 
 int main() {
+    int choice;
+
     printf("Welcome to DevOps C App\n");
-    greetUser();
-    addNumbers();
+
+    do {
+        showMenu();
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        switch(choice) {
+            case 1:
+                greetUser();
+                break;
+            case 2:
+                printf("Exiting...\n");
+                break;
+            default:
+                printf("Invalid choice\n");
+        }
+    } while(choice != 2);
+
     return 0;
 }
